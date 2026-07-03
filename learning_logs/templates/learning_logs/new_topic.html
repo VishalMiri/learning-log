@@ -1,0 +1,18 @@
+{% extends "learning_logs/base.html" %}
+{% load django_bootstrap5 %}
+
+{% block content %}
+  <div class="mb-4">
+    <h2>Add a new topic:</h2>
+  </div>
+
+  <form action="{% url 'learning_logs:new_topic' %}" method="post" class="form">
+    {% csrf_token %}
+    
+    {% bootstrap_form form %}
+    
+    <div class="form-group mt-3">
+      <button name="submit" class="btn btn-primary">Add topic</button>
+    </div>
+  </form>
+{% endblock content %}
